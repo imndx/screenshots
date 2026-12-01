@@ -32,10 +32,15 @@ export default function getBoundsByPoints(
     y2 = height;
   }
 
+  const rx1 = Math.round(x1);
+  const ry1 = Math.round(y1);
+  const rx2 = Math.round(x2);
+  const ry2 = Math.round(y2);
+
   return {
-    x: x1,
-    y: y1,
-    width: x2 - x1,
-    height: y2 - y1,
+    x: rx1,
+    y: ry1,
+    width: Math.max(rx2 - rx1, 1),
+    height: Math.max(ry2 - ry1, 1),
   };
 }

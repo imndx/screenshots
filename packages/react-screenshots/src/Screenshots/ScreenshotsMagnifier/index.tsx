@@ -111,7 +111,7 @@ export default memo(function ScreenshotsMagnifier({
       </div>
       <div className="screenshots-magnifier-footer">
         <div className="screenshots-magnifier-footer-item">
-          {lang.magnifier_position_label}: ({x},{y})
+          {lang.magnifier_position_label}: ({Math.round(x)},{Math.round(y)})
         </div>
         <div className="screenshots-magnifier-footer-item">RGB: #{rgb}</div>
       </div>

@@ -251,7 +251,7 @@ export default memo(
         >
           {isCanResize && (
             <div className="screenshots-canvas-size">
-              {bounds.width} &times; {bounds.height}
+              {Math.round(bounds.width)} &times; {Math.round(bounds.height)}
             </div>
           )}
         </div>
