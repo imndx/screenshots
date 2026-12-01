@@ -6,6 +6,7 @@ import './index.less';
 export interface ScreenshotsButtonProps {
   title: string;
   icon: string;
+  className?: string;
   checked?: boolean;
   disabled?: boolean;
   option?: ReactNode;
@@ -15,12 +16,16 @@ export interface ScreenshotsButtonProps {
 export default memo(function ScreenshotsButton({
   title,
   icon,
+  className,
   checked,
   disabled,
   option,
   onClick,
 }: ScreenshotsButtonProps): ReactElement {
   const classNames = ['screenshots-button'];
+  if (className) {
+    classNames.push(className);
+  }
 
   const onButtonClick = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {

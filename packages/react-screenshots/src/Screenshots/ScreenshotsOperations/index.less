@@ -9,17 +9,21 @@
   &-buttons {
     display: flex;
     align-items: center;
-    padding: 3px;
-    border-radius: 2px;
-    border: 1px solid #ddd;
-    background-color: #fff;
+    gap: 2px;
+    padding: 5px 7px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18), 0 1px 4px rgba(0, 0, 0, 0.08);
     overflow: hidden;
   }
 
   &-divider {
-    background-color: #ddd;
+    background-color: rgba(0, 0, 0, 0.1);
     width: 1px;
-    height: @button-size;
-    margin: 0 3px;
+    height: 18px;
+    margin: 0 5px;
+    flex-shrink: 0;
   }
 }

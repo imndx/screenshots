@@ -48,6 +48,7 @@ export default function Ok(): ReactElement {
     <ScreenshotsButton
       title={lang.operation_ok_title}
       icon="icon-ok"
+      className="screenshots-button-ok"
       onClick={onClick}
     />
   );

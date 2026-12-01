@@ -19,6 +19,7 @@ export default function App(): ReactElement {
   const [height, setHeight] = useState(window.innerHeight);
   const [display, setDisplay] = useState<Display | undefined>(undefined);
   const [lang, setLang] = useState<Lang | undefined>(undefined);
+  const [windows, setWindows] = useState<Bounds[] | undefined>(undefined);
 
   const onSave = useCallback(
     async (blob: Blob | null, bounds: Bounds) => {
@@ -49,14 +50,21 @@ export default function App(): ReactElement {
       setLang(lang);
     };
 
-    const onCapture = (display: Display, dataURL: string) => {
+    // windows: 可选，当前显示器上可吸附的窗口区域（相对显示器左上角的逻辑坐标，按 Z-order 从前到后）
+    const onCapture = (
+      display: Display,
+      dataURL: string,
+      windows?: Bounds[],
+    ) => {
       setDisplay(display);
+      setWindows(Array.isArray(windows) ? windows : undefined);
       setUrl(dataURL);
     };
 
     const onReset = () => {
       setUrl(undefined);
       setDisplay(undefined);
+      setWindows(undefined);
       // 确保截图区域被重置
       requestAnimationFrame(() => window.screenshots.reset());
     };
@@ -92,6 +100,7 @@ export default function App(): ReactElement {
         width={width}
         height={height}
         lang={lang}
+        windows={windows}
         onSave={onSave}
         onCancel={onCancel}
         onOk={onOk}

@@ -4,42 +4,26 @@
   height: @sizecolor-size;
   display: flex;
   align-items: center;
+  margin-left: 6px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  gap: 6px;
 
   &-item {
-    border: 1px solid #777;
-    width: @sizecolor-size;
-    height: @sizecolor-size;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
     cursor: pointer;
     position: relative;
-    margin: 0 3px;
-    &:before {
-      content: '';
-      display: none;
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 10px;
-      height: 10px;
-      background-color: #333;
-    }
-    &:after {
-      content: '';
-      display: none;
-      width: 8px;
-      height: 4px;
-      position: absolute;
-      right: 5px;
-      bottom: 5px;
-      border-bottom: 2px solid #fff;
-      border-left: 2px solid #fff;
-      transform: translate(5px, 2px) rotate(-45deg) scale(0.8, 0.8);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+    &:hover {
+      transform: scale(1.12);
     }
   }
 
   &-active {
-    &:before,
-    &:after {
-      display: block;
-    }
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px @accent-color;
   }
 }

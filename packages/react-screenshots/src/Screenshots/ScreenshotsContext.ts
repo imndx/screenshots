@@ -16,6 +16,8 @@ export interface ScreenshotsContextStore {
   bounds: Bounds | null;
   cursor?: string;
   operation?: string;
+  // 可吸附的窗口区域（相对当前画布坐标，按 Z-order 从前到后排列）
+  windows: Bounds[];
 }
 
 export interface ScreenshotsContextDispatcher {
@@ -47,6 +49,7 @@ export default React.createContext<ScreenshotsContextValue>({
     bounds: null,
     cursor: 'move',
     operation: undefined,
+    windows: [],
   },
   dispatcher: {
     call: undefined,

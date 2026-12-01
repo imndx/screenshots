@@ -4,13 +4,19 @@
   height: @sizecolor-size;
   display: flex;
   align-items: center;
+  gap: 2px;
 
   &-item {
     width: @sizecolor-size;
     height: @sizecolor-size;
     position: relative;
-    margin: 0 3px;
+    border-radius: 50%;
     cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.06);
+    }
   }
 
   &-pointer {
@@ -20,9 +26,18 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    transition: background-color 0.15s ease;
+  }
+
+  &-active {
+    background-color: @accent-color-subtle;
+
+    &:hover {
+      background-color: rgba(31, 100, 228, 0.18);
+    }
   }
 
   &-active > &-pointer {
-    background-color: #39f;
+    background-color: @accent-color;
   }
 }

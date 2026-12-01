@@ -3,27 +3,61 @@
 .screenshots-button {
   width: @button-size;
   height: @button-size;
-  line-height: @button-size;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: #333;
   font-size: 18px;
-  text-align: center;
-  margin: 0 3px;
-  vertical-align: middle;
+  border-radius: 6px;
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
 
-  &-checked,
   &:hover {
-    background-color: #eee;
-    outline: 1px solid #777;
+    background-color: rgba(0, 0, 0, 0.06);
+    color: #111;
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  &-checked {
+    background-color: @accent-color-subtle;
+    color: @accent-color;
+
+    &:hover {
+      background-color: rgba(31, 100, 228, 0.18);
+      color: @accent-color;
+    }
+  }
+
+  &-cancel {
+    color: #fa5151;
+
+    &:hover {
+      background-color: rgba(250, 81, 81, 0.12);
+      color: #e53935;
+    }
+  }
+
+  &-ok {
+    color: @accent-color;
+
+    &:hover {
+      background-color: @accent-color-subtle;
+      color: @accent-color-active;
+    }
   }
 
   &-disabled {
-    color: #bbb;
+    color: rgba(0, 0, 0, 0.22);
     cursor: not-allowed;
 
-    &:hover {
-      background-color: #fff;
-      outline: none;
+    &:hover,
+    &:active {
+      background-color: transparent;
+      color: rgba(0, 0, 0, 0.22);
+      transform: none;
     }
   }
 }

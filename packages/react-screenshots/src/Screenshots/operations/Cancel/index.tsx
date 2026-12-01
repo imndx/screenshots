@@ -19,6 +19,7 @@ export default function Cancel(): ReactElement {
     <ScreenshotsButton
       title={lang.operation_cancel_title}
       icon="icon-cancel"
+      className="screenshots-button-cancel"
       onClick={onClick}
     />
   );

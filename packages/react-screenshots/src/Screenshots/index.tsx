@@ -18,8 +18,12 @@ export interface ScreenshotsProps {
   height: number;
   lang?: Partial<Lang>;
   className?: string;
+  // 可吸附的窗口区域（相对画布坐标，按 Z-order 从前到后排列），用于按窗口截图
+  windows?: Bounds[];
   [key: string]: unknown;
 }
+
+const EMPTY_WINDOWS: Bounds[] = [];
 
 export default function Screenshots({
   url,
@@ -27,6 +31,7 @@ export default function Screenshots({
   height,
   lang,
   className,
+  windows,
   ...props
 }: ScreenshotsProps): ReactElement {
   const propsRef = useRef(props);
@@ -57,6 +62,7 @@ export default function Screenshots({
     bounds,
     cursor,
     operation,
+    windows: windows ?? EMPTY_WINDOWS,
   };
 
   const call = useCallback(

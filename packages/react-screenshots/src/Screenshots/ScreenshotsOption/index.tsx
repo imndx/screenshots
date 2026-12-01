@@ -69,51 +69,48 @@ export default memo(function ScreenshotsOption({
 
     const childrenRect = childrenRef.current.getBoundingClientRect();
     const contentRect = contentRef.current.getBoundingClientRect();
+    const gap = 10;
 
-    let currentPlacement = placement;
+    let currentPlacement = Placement.Bottom;
     let x = childrenRect.left + childrenRect.width / 2;
-    let y = childrenRect.top + childrenRect.height;
-    let currentOffsetX = offsetX;
+    let y = operationsRect.y + operationsRect.height + gap;
+    let currentOffsetX = 0;
 
-    // 如果左右都越界了，就以左边界为准
+    // 水平方向限制在工具栏范围内，同时用 offsetX 让小箭头继续指回当前按钮中心
     if (x + contentRect.width / 2 > operationsRect.x + operationsRect.width) {
       const ox = x;
       x = operationsRect.x + operationsRect.width - contentRect.width / 2;
       currentOffsetX = ox - x;
     }
 
-    // 左边不能超出
-    if (x < operationsRect.x + contentRect.width / 2) {
+    if (x - contentRect.width / 2 < operationsRect.x) {
       const ox = x;
       x = operationsRect.x + contentRect.width / 2;
       currentOffsetX = ox - x;
     }
 
-    // 如果上下都越界了，就以上边界为准
-    if (y > window.innerHeight - contentRect.height) {
-      if (currentPlacement === Placement.Bottom) {
-        currentPlacement = Placement.Top;
-      }
-      y = childrenRect.top - contentRect.height;
+    // 垂直方向优先放工具栏下方（留出 gap 间距），下方放不下则翻转到上方
+    if (y + contentRect.height > window.innerHeight) {
+      currentPlacement = Placement.Top;
+      y = operationsRect.y - contentRect.height - gap;
     }
 
     if (y < 0) {
-      if (currentPlacement === Placement.Top) {
-        currentPlacement = Placement.Bottom;
-      }
-      y = childrenRect.top + childrenRect.height;
+      currentPlacement = Placement.Bottom;
+      y = operationsRect.y + operationsRect.height + gap;
     }
+
     if (currentPlacement !== placement) {
       setPlacement(currentPlacement);
     }
-    if (position?.x !== x || position.y !== y) {
+    if (!position || Math.abs(position.x - x) > 0.5 || Math.abs(position.y - y) > 0.5) {
       setPosition({
         x,
         y,
       });
     }
 
-    if (currentOffsetX !== offsetX) {
+    if (Math.abs(currentOffsetX - offsetX) > 0.5) {
       setOffsetX(currentOffsetX);
     }
   });
@@ -134,9 +131,8 @@ export default memo(function ScreenshotsOption({
             className="screenshots-option"
             style={{
               visibility: position ? "visible" : "hidden",
-              transform: `translate(${position?.x ?? 0}px, ${
-                position?.y ?? 0
-              }px)`,
+              left: position?.x ?? 0,
+              top: position?.y ?? 0,
             }}
             data-placement={placement}
           >
